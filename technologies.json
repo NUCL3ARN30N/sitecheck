@@ -4207,10 +4207,6 @@
       62
     ],
     "description": "Akamai Connected Cloud is a distributed cloud platform that combines core compute, edge services, and security to run applications at global scale.",
-    "headers": {
-      "server": "^volt-adc$",
-      "x-volterra-location": ""
-    },
     "icon": "Akamai.svg",
     "implies": [
       "Akamai"
@@ -38009,9 +38005,13 @@
     ],
     "description": "F5 Distributed Cloud Services is a SaaS platform providing security, networking, and application management to deploy, secure, and operate applications in cloud-native environments.",
     "headers": {
-      "X-Volterra-Location": ""
+      "server": "^volt-(?:adc|cdn)$",
+      "x-volterra-location": ""
     },
     "icon": "F5DistributedCloudServices.svg",
+    "implies": [
+      "Envoy"
+    ],
     "saas": true,
     "website": "https://www.f5.com/products/distributed-cloud-services"
   },
@@ -98014,6 +98014,19 @@
     ],
     "website": "https://www.scheduleanyone.com"
   },
+  "Schedulicity": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "a[href*='schedulicity.com/scheduling/']"
+    ],
+    "icon": "Schedulicity.png",
+    "scripts": [
+      "api\\.schedulicity\\.com"
+    ],
+    "website": "https://www.schedulicity.com"
+  },
   "Schema App": {
     "cats": [
       54
@@ -101164,6 +101177,34 @@
     ],
     "saas": true,
     "website": "https://www.shopfactory.com"
+  },
+  "ShopFast": {
+    "cats": [
+      6
+    ],
+    "description": "ShopFast is a hosted ecommerce platform for selling digital products, with customisable storefronts on shopfa.st subdomains or custom domains.",
+    "dom": [
+      "a.sf-powered[href^='https://shopfa.st/']",
+      "img[src^='https://media.shopfa.st/']",
+      "script#sf-skeletons[type='application/json']"
+    ],
+    "icon": "ShopFast.svg",
+    "meta": {
+      "sf:page-type": ""
+    },
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "/_sf/runtime\\.[\\da-f]{12}\\.js"
+    ],
+    "url": [
+      "^https?://[^/]+\\.shopfa\\.st/"
+    ],
+    "website": "https://shopfa.st"
   },
   "Shopflo": {
     "cats": [
@@ -109435,6 +109476,23 @@
     },
     "oss": true,
     "website": "https://stenciljs.com"
+  },
+  "Stencil (hellostencil.com)": {
+    "cats": [
+      51
+    ],
+    "description": "Stencil is an AI app builder that creates, hosts and publishes web apps from a plain-language description.",
+    "icon": "hellostencil.png",
+    "meta": {
+      "generator": "^Stencil \\(hellostencil\\.com\\)$"
+    },
+    "pricing": [
+      "low",
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://hellostencil.com"
   },
   "Stetic Analytics": {
     "cats": [
@@ -125850,6 +125908,27 @@
       "embed\\.wasteconnections\\.com/"
     ],
     "website": "https://www.wasteconnections.com"
+  },
+  "Watch Music Web API": {
+    "cats": [
+      19
+    ],
+    "description": "Watch Music Web API endpoints return JSON metadata about music artists, albums, tracks and playlists from the Watch Music catalogue, and give OAuth 2.0 access to listener libraries and playback.",
+    "dom": [
+      "html[data-watchmusic-web-api]"
+    ],
+    "icon": "WatchMusic.svg",
+    "js": {
+      "WatchMusicWebAPI.version": "^(.+)$\\;version:\\1"
+    },
+    "pricing": [
+      "freemium"
+    ],
+    "scriptSrc": [
+      "sdk\\.watchmusic\\.app/web-api/v\\d+\\.js",
+      "developers\\.watchmusic\\.app/sdk/v\\d+/web-api\\.js"
+    ],
+    "website": "https://developers.watchmusic.app"
   },
   "WatchThem": {
     "cats": [
