@@ -26022,6 +26022,26 @@
     ],
     "website": "https://www.cookiehub.com"
   },
+  "CookieOfficer": {
+    "cats": [
+      67
+    ],
+    "cookies": {
+      "co_consent": ""
+    },
+    "description": "CookieOfficer is a consent management platform for websites with cookie scanning, automatic script blocking and Google Consent Mode v2 support.",
+    "icon": "CookieOfficer.svg",
+    "pricing": [
+      "low",
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.cookieofficer\\.com/s/co-"
+    ],
+    "website": "https://cookieofficer.com"
+  },
   "CookieYes": {
     "cats": [
       67
@@ -37334,6 +37354,32 @@
       "track\\.exactvisitor\\.com"
     ],
     "website": "https://exactvisitor.com"
+  },
+  "ExaSpark": {
+    "cats": [
+      51,
+      112
+    ],
+    "description": "ExaSpark is an AI app builder that builds, publishes and hosts websites and Android apps from a text prompt.",
+    "dom": {
+      "a#spk-badge[data-spk-badge][href^='https://exaspark.ai/']": {
+        "exists": ""
+      }
+    },
+    "icon": "ExaSpark.svg",
+    "meta": {
+      "generator": "^ExaSpark$"
+    },
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "url": [
+      "^https?://[a-z0-9-]+\\.exaspark\\.app/"
+    ],
+    "website": "https://exaspark.ai"
   },
   "Excel Impact": {
     "cats": [
@@ -50135,6 +50181,28 @@
       "\\.helponclick\\.com"
     ],
     "website": "https://helponclick.com"
+  },
+  "Helpvane": {
+    "cats": [
+      52
+    ],
+    "description": "Helpvane is an AI customer support chat widget and shopper assistant for websites and online stores.",
+    "dom": {
+      "div[data-helpvane-widget]": {
+        "exists": ""
+      }
+    },
+    "icon": "Helpvane.svg",
+    "js": {
+      "HelpvaneWidget": ""
+    },
+    "meta": {
+      "generator": "^Helpvane$"
+    },
+    "scriptSrc": [
+      "helpvane\\.com/widget/widget\\.js"
+    ],
+    "website": "https://helpvane.com"
   },
   "Helpwise": {
     "cats": [
@@ -65058,6 +65126,30 @@
     ],
     "website": "https://lovable.dev"
   },
+  "LovedByAI": {
+    "cats": [
+      54,
+      87
+    ],
+    "description": "LovedByAI is a WordPress plugin for AI search optimisation (generative engine optimisation) that adds structured data and tracks referral traffic from AI assistants.",
+    "dom": [
+      "script#geoguru-llm-tracking-js-before",
+      "script#geoguru-llm-tracking-js-after",
+      "style#geoguru-llm-link-styles-inline-css"
+    ],
+    "icon": "LovedByAI.png",
+    "js": {
+      "geoguru_llm_tracking.proxyUrl": "/wp-json/geoguru/v1/llm-source-event"
+    },
+    "probe": {
+      "/wp-json/geoguru/v1/reachability": "\"plugin\":\"geoguru\".*\"plugin_version\":\"([\\d.]+)\"\\;version:\\1"
+    },
+    "requires": [
+      "WordPress"
+    ],
+    "saas": true,
+    "website": "https://www.lovedby.ai"
+  },
   "Lovi": {
     "cats": [
       52
@@ -70917,6 +71009,24 @@
       "app\\.modalforms\\.com/"
     ],
     "website": "https://www.modalforms.com"
+  },
+  "Model Context Protocol": {
+    "cats": [
+      112
+    ],
+    "description": "Model Context Protocol (MCP) is an open protocol that connects AI applications to external tools and data sources.",
+    "headers": {
+      "Access-Control-Allow-Headers": "\\bmcp-(?:session-id|protocol-version)\\b",
+      "Access-Control-Expose-Headers": "\\bmcp-(?:session-id|protocol-version)\\b",
+      "Mcp-Session-Id": "",
+      "WWW-Authenticate": "resource_metadata=\"https?://[^\"]+/\\.well-known/oauth-protected-resource/mcp/?\""
+    },
+    "icon": "Model Context Protocol.svg",
+    "oss": true,
+    "text": [
+      "^This URL can only be accessed with a MCP client\\.$"
+    ],
+    "website": "https://modelcontextprotocol.io"
   },
   "Modelo": {
     "cats": [
@@ -89728,6 +89838,26 @@
     ],
     "website": "https://www.qoreai.com"
   },
+  "Qorfechi": {
+    "cats": [
+      1,
+      6,
+      51
+    ],
+    "description": "Qorfechi is a hosted website builder and CMS from Iran with online store, CRM, booking and online course modules.",
+    "headers": {
+      "X-Powered-By": "^QorfeChi$"
+    },
+    "icon": "Qorfechi.svg",
+    "js": {
+      "Qorfechi.platform": "^Qorfechi$"
+    },
+    "meta": {
+      "generator": "^QorfeChi$"
+    },
+    "saas": true,
+    "website": "https://qorfechi.com"
+  },
   "Qpien": {
     "cats": [
       52
@@ -104593,6 +104723,26 @@
     "saas": true,
     "website": "https://slack.com"
   },
+  "SLAED CMS": {
+    "cats": [
+      1
+    ],
+    "description": "SLAED CMS is a free and open-source content management system written in PHP.",
+    "icon": "SLAED CMS.svg",
+    "implies": [
+      "PHP"
+    ],
+    "meta": {
+      "generator": "^(?:SLAED CMS(?: ([\\d.]+))?|Open SLAED)\\;version:\\1",
+      "sl-token": ""
+    },
+    "oss": true,
+    "text": [
+      "Powered by Open SLAED",
+      "Powered by SLAED CMS"
+    ],
+    "website": "https://slaed.net"
+  },
   "Slapform": {
     "cats": [
       110
@@ -109493,6 +109643,32 @@
     ],
     "saas": true,
     "website": "https://hellostencil.com"
+  },
+  "SterkCommerce": {
+    "cats": [
+      6,
+      1
+    ],
+    "cookies": {
+      "sterk_search_bucket": ""
+    },
+    "description": "SterkCommerce is a headless e-commerce platform and CMS (Next.js storefront with Magento or custom backends) by Sterk Commerce.",
+    "headers": {
+      "X-Powered-By": "^SterkCommerce$"
+    },
+    "icon": "SterkCommerce.png",
+    "implies": [
+      "Next.js",
+      "React"
+    ],
+    "js": {
+      "SterkCommerce.name": "^SterkCommerce$",
+      "SterkCommerce.version": "^(.+)$\\;version:\\1"
+    },
+    "meta": {
+      "generator": "^SterkCommerce(?: Cloud)?(?: ([\\d.]+))?$\\;version:\\1"
+    },
+    "website": "https://sterkcommerce.com"
   },
   "Stetic Analytics": {
     "cats": [
