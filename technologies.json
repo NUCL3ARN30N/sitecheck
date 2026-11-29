@@ -37219,6 +37219,26 @@
     "saas": true,
     "website": "https://www.evolvemediallc.com"
   },
+  "evoSeller": {
+    "cats": [
+      32,
+      53
+    ],
+    "description": "evoSeller is a CRM for e-commerce and service businesses with WhatsApp messaging, marketing automation, campaigns and AI agents.",
+    "icon": "evoSeller.svg",
+    "js": {
+      "evoSeller.version": "^([\\d.]+)$\\;version:\\1"
+    },
+    "pricing": [
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "//(?:api|app)\\.evoseller\\.com/(?:tracker|popups|loja)\\.js"
+    ],
+    "website": "https://evoseller.com"
+  },
   "Evvnt": {
     "cats": [
       72,
@@ -79612,6 +79632,23 @@
     ],
     "website": "https://outplay.ai"
   },
+  "Outpush": {
+    "cats": [
+      36
+    ],
+    "description": "Outpush monetizes web push notifications; publishers load an SDK from cdn.pushmaster-cdn.xyz which beacons to ingest.pushmaster-cdn.xyz.",
+    "icon": "Outpush.png",
+    "js": {
+      "pushmasterTag": ""
+    },
+    "scriptSrc": [
+      "\\.pushmaster-cdn\\.xyz/"
+    ],
+    "website": "https://outpush.io",
+    "xhr": [
+      "\\.pushmaster-cdn\\.xyz"
+    ]
+  },
   "OutSystems": {
     "cats": [
       47
@@ -81913,6 +81950,26 @@
     ],
     "saas": true,
     "website": "https://www.pcrecruiter.net"
+  },
+  "PDF Embedder": {
+    "cats": [
+      5,
+      87
+    ],
+    "description": "PDF Embedder is a WordPress plugin that embeds PDF files in posts and pages with a responsive viewer.",
+    "dom": [
+      "link[href*='/wp-content/plugins/pdf-embedder/']"
+    ],
+    "icon": "PDF Embedder.png",
+    "oss": true,
+    "requires": [
+      "WordPress"
+    ],
+    "scriptSrc": [
+      "/wp-content/plugins/pdf-embedder/",
+      "/plugins/pdf-embedder/assets/js/pdfemb\\.min\\.js\\?ver=(\\d+\\.\\d+(?:\\.\\d+)*)\\;version:\\1"
+    ],
+    "website": "https://wordpress.org/plugins/pdf-embedder/"
   },
   "PDF.js": {
     "cats": [
@@ -97521,6 +97578,17 @@
     ],
     "website": "https://www.gosameday.com"
   },
+  "Samhub": {
+    "cats": [
+      36
+    ],
+    "description": "Samhub is a Swedish data/advertising platform whose collection runs on dep-x.com and brainnordic.com hosts.",
+    "icon": "Samhub.png",
+    "website": "https://samhub.io",
+    "xhr": [
+      "(?:\\.dep-x\\.com|\\.brainnordic\\.com)"
+    ]
+  },
   "Samsung Food": {
     "cats": [
       76
@@ -100313,6 +100381,26 @@
       "sevenrooms\\.\\w+/widget/embed\\.js"
     ],
     "website": "https://sevenrooms.com"
+  },
+  "Sevio": {
+    "cats": [
+      36
+    ],
+    "description": "Sevio is an ad platform; sites load its loader from cdn.adx.ws, declare sevioads placements and request adx.ws endpoints.",
+    "dom": [
+      "ins.sevioads"
+    ],
+    "icon": "Sevio.png",
+    "js": {
+      "sevioads": ""
+    },
+    "scriptSrc": [
+      "cdn\\.adx\\.ws/"
+    ],
+    "website": "https://sevio.com",
+    "xhr": [
+      "\\.adx\\.ws"
+    ]
   },
   "Sezzle": {
     "cats": [
@@ -111304,6 +111392,26 @@
     },
     "website": "https://superformjs.webflow.io/"
   },
+  "SuperHosting.BG": {
+    "cats": [
+      88
+    ],
+    "description": "SuperHosting.BG is a Bulgarian web hosting provider, part of the team.blue group.",
+    "dns": {
+      "NS": [
+        "superhosting\\.bg",
+        "superdnsserver\\.net",
+        "bgdns\\.net"
+      ],
+      "SOA": [
+        "superhosting\\.bg",
+        "superdnsserver\\.net",
+        "bgdns\\.net"
+      ]
+    },
+    "icon": "SuperHosting.BG.png",
+    "website": "https://www.superhosting.bg"
+  },
   "SuperHote": {
     "cats": [
       72
@@ -112005,6 +112113,19 @@
       "swiper(?:\\.min)?\\.js"
     ],
     "website": "https://swiperjs.com"
+  },
+  "Swizzonic": {
+    "cats": [
+      88
+    ],
+    "description": "Swizzonic is a Swiss registrar/hosting provider; hosted domains use swizzonic.ch nameservers.",
+    "dns": {
+      "NS": [
+        "\\.swizzonic\\.ch"
+      ]
+    },
+    "icon": "Swizzonic.png",
+    "website": "https://swizzonic.ch"
   },
   "Swoogo": {
     "cats": [
@@ -116946,6 +117067,17 @@
     },
     "oss": true,
     "website": "https://github.com/CodeSeven/toastr"
+  },
+  "ToberHost": {
+    "cats": [
+      88
+    ],
+    "description": "ToberHost is an Indonesian web hosting and website development provider.",
+    "headers": {
+      "X-Powered-By": "ToberHost"
+    },
+    "icon": "ToberHost.svg",
+    "website": "https://toberhost.com"
   },
   "Tockify": {
     "cats": [
