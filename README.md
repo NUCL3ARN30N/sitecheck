@@ -13,6 +13,12 @@
 
 > Browser extension that identifies technologies used on any website, along with Geo, DNS, and WHOIS details
 
+## Screenshots
+
+| Technologies | Site Details | Settings | Light Mode |
+| :----------: | :----------: | :------: | :--------: |
+| <img src="screenshots/technologies.png" alt="Detected technologies grouped by category" width="200"> | <img src="screenshots/site-details.png" alt="Geolocation, IP, DNS, and WHOIS details" width="200"> | <img src="screenshots/settings.png" alt="Theme and scan mode settings" width="200"> | <img src="screenshots/technologies-light.png" alt="Technologies tab in light mode" width="200"> |
+
 ## Quick Start
 
 | Browser                   | Steps                                                                                                                         |
