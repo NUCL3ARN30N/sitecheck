@@ -26,16 +26,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab || !tab.url) return;
-
-  if (!tab.url.startsWith('http://') && !tab.url.startsWith('https://')) return;
-
-  const url = new URL(tab.url);
-  const hostname = url.hostname;
-  document.getElementById('current-domain').textContent = hostname;
-
-  // Tab switching — use btn from closure so icon clicks don't break targeting
+  // Tab switching — use btn from closure so icon clicks don't break targeting.
+  // Registered before any early return so Settings stays reachable on every page.
   document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -45,9 +37,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  let url = null;
+  try { url = new URL(tab?.url); } catch {}
+
+  const isWeb = url?.protocol === 'http:' || url?.protocol === 'https:';
+  const isFile = url?.protocol === 'file:';
+
+  if (!isWeb && !isFile) {
+    document.getElementById('current-domain').textContent = 'Unsupported page';
+    showTechMessage('fa-ban', 'SiteCheck can only scan websites and local files.');
+    showDetailsMessage('fa-ban', 'Site details are only available for websites.');
+    return;
+  }
+
+  const hostname = url.hostname;
+  const label = isFile
+    ? decodeURIComponent(url.pathname.split('/').filter(Boolean).pop() || 'Local file')
+    : hostname;
+  document.getElementById('current-domain').textContent = label;
+
   let categoriesMap = {};
   let techMap = {};
   let lastResponse = null;
+  let scanBlocked = false;
 
   try {
     const [cats, techs] = await Promise.all([
@@ -63,10 +76,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   document.getElementById('export-csv').addEventListener('click', () => {
-    if (lastResponse) exportCSV(hostname, lastResponse.detected);
+    if (lastResponse) exportCSV(label, lastResponse.detected);
   });
 
   function renderTechData(response) {
+    if (scanBlocked) return;
     document.getElementById('loading').classList.add('hidden');
 
     if (!response || !response.detected || response.detected.length === 0) {
@@ -200,9 +214,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   chrome.tabs.sendMessage(tab.id, { type: 'RESCAN_DOM' }, () => {
-    if (chrome.runtime.lastError) {
-      chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
-    }
+    if (!chrome.runtime.lastError) return;
+    // No content script in the tab yet (page opened before install, or file access granted later):
+    // inject it, then ask for a scan — in On Click mode it would otherwise never scan.
+    chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] })
+      .then(() => {
+        chrome.tabs.sendMessage(tab.id, { type: 'RESCAN_DOM' }, () => void chrome.runtime.lastError);
+      })
+      .catch(() => {
+        scanBlocked = true;
+        showTechMessage('fa-lock', isFile
+          ? 'Can\'t read this file. Enable "Allow access to file URLs" for SiteCheck in your browser\'s extension settings.'
+          : 'The browser doesn\'t allow extensions to scan this page.');
+      });
   });
 
   chrome.runtime.onMessage.addListener((message) => {
@@ -211,8 +235,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  fetchDetails(hostname);
+  if (isFile) {
+    showDetailsMessage('fa-file', 'Site details aren\'t available for local files.');
+  } else {
+    fetchDetails(hostname);
+  }
 });
+
+function setStateMessage(el, icon, text) {
+  const i = document.createElement('i');
+  i.className = `fa-solid ${icon}`;
+  el.replaceChildren(i, ` ${text}`);
+}
+
+// Replaces the Technologies tab content with a message (used instead of an endless spinner)
+function showTechMessage(icon, text) {
+  ['loading', 'results', 'export-bar'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  const el = document.getElementById('no-results');
+  setStateMessage(el, icon, text);
+  el.classList.remove('hidden');
+}
+
+function showDetailsMessage(icon, text) {
+  setStateMessage(document.getElementById('details-loading'), icon, text);
+}
 
 // Extracts registrar name from a standard RDAP response object
 function extractRdapRegistrar(data) {
