@@ -1,0 +1,71 @@
+name: Build Extension Packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - manifest.json
+      - background.js
+      - content.js
+      - inject.js
+      - popup.html
+      - popup.css
+      - popup.js
+      - categories.json
+      - technologies.json
+      - icons/**
+      - images/icons/**
+      - .github/scripts/package.sh
+      - .github/workflows/release.yml
+  # Dataset commits are pushed with GITHUB_TOKEN, which doesn't trigger push workflows
+  workflow_run:
+    workflows: [Update Technology Dataset]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  package:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build packages
+        run: bash .github/scripts/package.sh
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse --short HEAD)
+          version=$(node -p "require('./manifest.json').version")
+          notes="SiteCheck v${version}, built from ${sha} on $(date -u +%Y-%m-%d).
+
+          **Chrome / Edge / Brave:** download \`sitecheck-chrome.zip\`, unzip it, open \`chrome://extensions/\`, enable **Developer Mode**, click **Load unpacked** and pick the \`sitecheck-chrome\` folder.
+
+          **Firefox (128+):** download \`sitecheck-firefox.zip\`, open \`about:debugging#/runtime/this-firefox\`, click **Load Temporary Add-on** and pick the zip."
+
+          git tag -f latest
+          git push -f origin refs/tags/latest
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest dist/sitecheck-chrome.zip dist/sitecheck-firefox.zip --clobber
+            gh release edit latest --title "SiteCheck v${version} (latest build)" --notes "$notes" --latest
+          else
+            gh release create latest dist/sitecheck-chrome.zip dist/sitecheck-firefox.zip \
+              --title "SiteCheck v${version} (latest build)" --notes "$notes" --latest
+          fi

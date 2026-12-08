@@ -23,8 +23,10 @@
 
 | Browser                   | Steps                                                                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Chrome / Edge / Brave** | Clone or download this repo → open `chrome://extensions/` → enable **Developer Mode** → **Load unpacked** → pick the folder   |
-| **Firefox** (128+)        | Clone or download this repo → open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick `manifest.json` |
+| **Chrome / Edge / Brave** | Download [sitecheck-chrome.zip](https://github.com/NUCL3ARN30N/sitecheck/releases/latest/download/sitecheck-chrome.zip) and unzip it → open `chrome://extensions/` → enable **Developer Mode** → **Load unpacked** → pick the `sitecheck-chrome` folder |
+| **Firefox** (128+)        | Download [sitecheck-firefox.zip](https://github.com/NUCL3ARN30N/sitecheck/releases/latest/download/sitecheck-firefox.zip) → open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick the zip |
+
+The downloads contain only the files the extension needs and are rebuilt automatically whenever the extension or its technology dataset changes.
 
 Click the toolbar icon on any page to see what it is built with and where it is hosted.
 
