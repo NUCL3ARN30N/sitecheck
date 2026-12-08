@@ -37,6 +37,10 @@ Click the toolbar icon on any page to see what it is built with and where it is 
 | 3  | **Tech Icons**        | Displays the recognizable logo alongside each detected technology                                    |
 | 4  | **Live Rescan**       | Listens for DOM mutations and re-analyzes as the page dynamically loads content                      |
 | 5  | **Email Extraction**  | Collects any email addresses found within the page source                                            |
+| 6  | **Version Detection** | Shows version numbers where the page, scripts, meta tags, or headers reveal them                     |
+| 7  | **CDN / WAF Badge**   | Flags Cloudflare, CloudFront, Fastly, Akamai, Vercel, and other edge providers from response headers |
+| 8  | **Search & Collapse** | Filter detected technologies by name and collapse or expand all categories                           |
+| 9  | **Copy & Export**     | Copy the stack as plain text or export it as CSV, including versions                                 |
 
 ## Site Details
 
@@ -47,6 +51,13 @@ Click the toolbar icon on any page to see what it is built with and where it is 
 | **DNS (A Record)**    | Full A record lookup via Cloudflare's DoH API      |
 | **WHOIS / Registrar** | Registrar name via RDAP with who-dat as fallback   |
 | **Emails Found**      | Email addresses scraped from the active tab        |
+| **Redirect Chain**    | Every redirect hop and status code for the page    |
+| **Connection**        | HTTP protocol (1.1 / 2 / 3) and page load time     |
+| **Email Provider**    | MX records and the mail provider behind them       |
+| **SSL Certificate**   | Issuer and expiry date via crt.sh / CertSpotter    |
+| **Security Headers**  | Checks CSP, HSTS, X-Frame-Options, and more        |
+
+Each lookup can be switched off individually in the Settings tab.
 
 ## Requirements
 

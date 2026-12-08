@@ -6,9 +6,12 @@
   let detected = [];
   let pendingScan = false;
 
-  const addDetected = (name) => {
-    if (!detected.some(item => item.name === name)) {
-      detected.push({ name });
+  const addDetected = (name, version = null) => {
+    const existing = detected.find(item => item.name === name);
+    if (existing) {
+      if (!existing.version && version) existing.version = version;
+    } else {
+      detected.push({ name, version });
     }
   };
 
@@ -18,6 +21,23 @@
       chrome.runtime.sendMessage(msg, () => void chrome.runtime.lastError);
     } catch {
       // extension context invalidated — orphaned content script, nothing to do
+    }
+  }
+
+  // Extracts regex and version template from a webappanalyzer pattern string
+  function matchPattern(str, input) {
+    if (typeof str !== 'string') return { matched: false, version: null };
+    const parts = str.split('\\;');
+    const versionTemplate = parts.find(p => p.startsWith('version:'))?.slice(8) ?? null;
+    try {
+      const m = input.match(new RegExp(parts[0], 'i'));
+      if (!m) return { matched: false, version: null };
+      const version = versionTemplate
+        ? versionTemplate.replace(/\\(\d+)/g, (_, n) => m[+n] || '').trim() || null
+        : null;
+      return { matched: true, version };
+    } catch {
+      return { matched: false, version: null };
     }
   }
 
@@ -41,11 +61,6 @@
     return;
   }
 
-  function extractPattern(str) {
-    if (typeof str !== 'string') return str;
-    return str.split('\\;')[0];
-  }
-
   function scanDOM() {
     const htmlContent = document.documentElement.outerHTML;
     const scripts = Array.from(document.querySelectorAll('script')).map(s => s.src || '');
@@ -56,12 +71,8 @@
       if (techRules.html) {
         const patterns = Array.isArray(techRules.html) ? techRules.html : [techRules.html];
         for (const p of patterns) {
-          try {
-            if (new RegExp(extractPattern(p), 'i').test(htmlContent)) {
-              addDetected(techName);
-              break;
-            }
-          } catch {}
+          const { matched, version } = matchPattern(p, htmlContent);
+          if (matched) { addDetected(techName, version); break; }
         }
       }
 
@@ -69,47 +80,41 @@
       if (techRules.scriptSrc) {
         const patterns = Array.isArray(techRules.scriptSrc) ? techRules.scriptSrc : [techRules.scriptSrc];
         for (const p of patterns) {
-          try {
-            const regex = new RegExp(extractPattern(p), 'i');
-            if (scripts.some(src => regex.test(src))) {
-              addDetected(techName);
-              break;
-            }
-          } catch {}
+          let found = false, foundVersion = null;
+          for (const src of scripts) {
+            const { matched, version } = matchPattern(p, src);
+            if (matched) { found = true; foundVersion = version; break; }
+          }
+          if (found) { addDetected(techName, foundVersion); break; }
         }
       }
 
       // 3. Meta tag matches
       if (techRules.meta) {
+        let metaDone = false;
         for (const [metaName, metaContentPattern] of Object.entries(techRules.meta)) {
+          if (metaDone) break;
           const patterns = Array.isArray(metaContentPattern) ? metaContentPattern : [metaContentPattern];
           for (const p of patterns) {
-            try {
-              const regex = new RegExp(extractPattern(p), 'i');
-              const hasMeta = metaTags.some(meta => {
-                if ((meta.getAttribute('name') || '').toLowerCase() !== metaName.toLowerCase()) return false;
-                const content = meta.getAttribute('content');
-                return content ? regex.test(content) : false;
-              });
-              if (hasMeta) {
-                addDetected(techName);
-                break;
-              }
-            } catch {}
+            if (metaDone) break;
+            for (const meta of metaTags) {
+              if ((meta.getAttribute('name') || '').toLowerCase() !== metaName.toLowerCase()) continue;
+              const content = meta.getAttribute('content');
+              if (!content) continue;
+              const { matched, version } = matchPattern(p, content);
+              if (matched) { addDetected(techName, version); metaDone = true; break; }
+            }
           }
         }
       }
 
-      // 4. DOM selectors
+      // 4. DOM selectors (no version info from CSS selectors)
       if (techRules.dom) {
         const selectors = Array.isArray(techRules.dom) ? techRules.dom : [techRules.dom];
         for (const sel of selectors) {
           if (typeof sel === 'string') {
             try {
-              if (document.querySelector(sel)) {
-                addDetected(techName);
-                break;
-              }
+              if (document.querySelector(sel)) { addDetected(techName); break; }
             } catch {}
           }
         }
@@ -125,12 +130,9 @@
     const bodyText = document.body?.innerText ?? '';
     const matches = bodyText.match(emailRegex);
     if (matches) matches.forEach(m => emails.add(m));
+    if (emails.size > 0) safeSend({ type: 'SITECHECK_EMAILS', emails: Array.from(emails) });
 
-    if (emails.size > 0) {
-      safeSend({ type: 'SITECHECK_EMAILS', emails: Array.from(emails) });
-    }
-
-    // Kick off JS-property scan in the page context via inject.js
+    // 6. JS property scan via inject.js
     const jsPropsToCheck = {};
     for (const [techName, techRules] of Object.entries(technologies)) {
       if (techRules.js) jsPropsToCheck[techName] = Object.keys(techRules.js);
@@ -138,6 +140,15 @@
     window.postMessage({ type: 'SITECHECK_RUN_JS_SCAN', jsPropsToCheck }, '*');
 
     safeSend({ type: 'SITECHECK_RESULTS', detected });
+
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav) {
+      safeSend({
+        type: 'SITECHECK_PERF',
+        protocol: nav.nextHopProtocol || null,
+        responseTime: nav.responseEnd > 0 ? Math.round(nav.responseEnd) : null,
+      });
+    }
   }
 
   // Inject inject.js before scanning so it's ready to receive SITECHECK_RUN_JS_SCAN
@@ -150,9 +161,7 @@
     chrome.storage.sync.get({ loadMode: 'on-click' }, resolve)
   );
 
-  if (loadMode === 'always' || pendingScan) {
-    scanDOM();
-  }
+  if (loadMode === 'always' || pendingScan) scanDOM();
 
   window.addEventListener('message', (event) => {
     if (event.source !== window) return;
