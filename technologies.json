@@ -13830,7 +13830,7 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "cdn.getblueshift.com/"
+      "cdn\\.getblueshift\\.com/"
     ],
     "website": "https://blueshift.com"
   },
@@ -18885,6 +18885,18 @@
     ],
     "website": "https://www.carts.guru"
   },
+  "Cartsome": {
+    "cats": [
+      6
+    ],
+    "description": "Cartsome is a software-as-a-service ecommerce platform for running online shops.",
+    "icon": "Cartsome.svg",
+    "meta": {
+      "generator": "^Cartsome$"
+    },
+    "saas": true,
+    "website": "https://cartsome.com"
+  },
   "CartStack": {
     "cats": [
       98
@@ -21017,6 +21029,20 @@
     "icon": "Cisco.svg",
     "saas": true,
     "website": "https://www.cisco.com"
+  },
+  "Cisco Intersight": {
+    "cats": [
+      19
+    ],
+    "description": "Cisco Intersight is a cloud-based infrastructure management platform.",
+    "dns": {
+      "TXT": [
+        "^intersight=[0-9a-f]{64}$"
+      ]
+    },
+    "icon": "Cisco.svg",
+    "saas": true,
+    "website": "https://intersight.com"
   },
   "Citizen Space": {
     "cats": [
@@ -24257,7 +24283,7 @@
       "chec/commerce\\.js"
     ],
     "url": [
-      "\\.spaces.chec\\.io"
+      "\\.spaces\\.chec\\.io"
     ],
     "website": "https://www.commercejs.com"
   },
@@ -29613,6 +29639,19 @@
     ],
     "website": "https://www.delivra.com"
   },
+  "Dell Technologies": {
+    "cats": [
+      19
+    ],
+    "description": "Dell Technologies provides a domain verification service for its business customers.",
+    "dns": {
+      "TXT": [
+        "^dell-technologies-domain-verification=[a-z0-9.-]+_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}_[0-9]+$"
+      ]
+    },
+    "icon": "Dell.svg",
+    "website": "https://www.dell.com"
+  },
   "Delm": {
     "cats": [
       100
@@ -32343,6 +32382,35 @@
     },
     "icon": "Dropbox.svg",
     "website": "https://www.dropbox.com"
+  },
+  "Dropify": {
+    "cats": [
+      6
+    ],
+    "description": "Dropify is a hosted ecommerce platform for cash-on-delivery stores, mainly in North Africa and the Middle East.",
+    "headers": {
+      "X-Powered-By": "^Dropify$"
+    },
+    "icon": "Dropify.svg",
+    "implies": [
+      "Next.js"
+    ],
+    "js": {
+      "Dropify.store": ""
+    },
+    "meta": {
+      "generator": "^Dropify$"
+    },
+    "pricing": [
+      "low",
+      "payg",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "[/.]static-content-dropify\\.com/"
+    ],
+    "website": "https://dropify.shop"
   },
   "DropInBlog": {
     "cats": [
@@ -38280,6 +38348,25 @@
     "saas": true,
     "website": "https://www.faire.com"
   },
+  "FalakCart": {
+    "cats": [
+      6
+    ],
+    "cookies": {
+      "falakcart-session": ""
+    },
+    "description": "FalakCart is an ecommerce platform for creating and hosting online stores, primarily serving merchants in Saudi Arabia and the Gulf region.",
+    "dom": [
+      "falak-maintenance-alert",
+      "[data-falak-part]"
+    ],
+    "icon": "FalakCart.svg",
+    "meta": {
+      "generator": "^FalakCart$"
+    },
+    "saas": true,
+    "website": "https://falakcart.com"
+  },
   "FalguniThemes Nisarg": {
     "cats": [
       80
@@ -43081,7 +43168,7 @@
     ],
     "website": "https://friendlycaptcha.com",
     "xhr": [
-      "api.friendlycaptcha.com"
+      "(?:^|\\.)api\\.friendlycaptcha\\.com$"
     ]
   },
   "Frill": {
@@ -44386,6 +44473,33 @@
       "/files/gempagev\\d+\\.js"
     ],
     "website": "https://gempages.net"
+  },
+  "General Translation": {
+    "cats": [
+      59,
+      89
+    ],
+    "cookies": {
+      "generaltranslation.enable-i18n": "",
+      "generaltranslation.locale": "",
+      "generaltranslation.locale-routing-enabled": "",
+      "generaltranslation.referrer-locale": ""
+    },
+    "description": "General Translation is an internationalization platform with open-source i18n libraries for React, Next.js and Vue and an AI translation service.",
+    "headers": {
+      "x-generaltranslation-locale": ""
+    },
+    "icon": "GeneralTranslation.svg",
+    "js": {
+      "__generaltranslation": ""
+    },
+    "oss": true,
+    "pricing": [
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://generaltranslation.com"
   },
   "GenerateBlocks": {
     "cats": [
@@ -47285,7 +47399,7 @@
     "icon": "Google Developers.svg",
     "scriptSrc": [
       "googletagservices\\.com/tag/js/gpt\\.js",
-      "securepubads\\.g\\.doubleclick.net/tag/js/gpt\\.js",
+      "securepubads\\.g\\.doubleclick\\.net/tag/js/gpt\\.js",
       "pagead2\\.googlesyndication\\.com/tag/js/gpt\\.js"
     ],
     "website": "https://developers.google.com/publisher-tag/guides/get-started"
@@ -51341,6 +51455,9 @@
     "cats": [
       6
     ],
+    "cookies": {
+      "HOROSHOP_PHPSESSID": ""
+    },
     "description": "Horoshop is an all-in-one platform designed to support launching and managing online stores tailored for businesses in  Ukraine.",
     "js": {
       "Horoshop.Widgets": "",
@@ -59098,6 +59215,27 @@
     "icon": "KeyCDN.svg",
     "website": "https://www.keycdn.com"
   },
+  "Keycloak": {
+    "cats": [
+      69
+    ],
+    "cookies": {
+      "KC_AUTH_SESSION_HASH": "",
+      "KC_RESTART": ""
+    },
+    "cpe": "cpe:2.3:a:redhat:keycloak:*:*:*:*:*:*:*:*",
+    "description": "Keycloak is an open-source identity and access management server that provides single sign-on over OpenID Connect and SAML.",
+    "dom": [
+      "form#kc-form-login",
+      "link[href*='/common/keycloak/']"
+    ],
+    "icon": "Keycloak.svg",
+    "oss": true,
+    "scriptSrc": [
+      "/resources/[a-z0-9]+/(?:account|admin|login)/keycloak(?:\\.v\\d)?/"
+    ],
+    "website": "https://www.keycloak.org"
+  },
   "Keymailer": {
     "cats": [
       32
@@ -62370,6 +62508,23 @@
       "\\.legalmonster\\.com/"
     ],
     "website": "https://www.legalmonster.com"
+  },
+  "Lemmy": {
+    "cats": [
+      2
+    ],
+    "cpe": "cpe:2.3:a:join-lemmy:lemmy:*:*:*:*:*:*:*:*",
+    "description": "Lemmy is a free, open-source link aggregator and discussion platform that federates with other servers over ActivityPub.",
+    "dom": [
+      "a.nav-link[href='https://join-lemmy.org/donate']"
+    ],
+    "icon": "Lemmy.svg",
+    "js": {
+      "isoData.lemmy_external_host": "",
+      "isoData.site_res.version": "^([\\d.]+)\\;version:\\1"
+    },
+    "oss": true,
+    "website": "https://join-lemmy.org"
   },
   "Lemon Squeezy": {
     "cats": [
@@ -66158,18 +66313,22 @@
       "maho_session": ""
     },
     "description": "Maho is a modern, open-source ecommerce platform forked from OpenMage, offering enhanced developer experience while maintaining Magento 1 compatibility.",
+    "dom": {
+      "script[data-maho-script], script[data-maho-nodefer]": {
+        "exists": ""
+      }
+    },
     "icon": "Maho.svg",
     "implies": [
-      "MySQL",
       "PHP"
     ],
+    "js": {
+      "mahoFetch": "",
+      "mahoOnReady": ""
+    },
     "scriptSrc": [
-      "js/maho-autocomplete\\.js",
-      "js/maho-captcha\\.js",
-      "js/maho-dialog\\.js",
-      "js/maho-load-on-intent\\.js",
-      "js/maho-passkey-tools\\.js",
-      "js/maho-tree\\.js"
+      "/mahominify/",
+      "/js/maho-(?:autocomplete|captcha|dialog|load-on-intent|passkey-tools|social-login|tree)[.-]"
     ],
     "website": "https://mahocommerce.com"
   },
@@ -67425,7 +67584,7 @@
     },
     "oss": true,
     "scripts": [
-      "\\.marko(\\.js)?"
+      "\\.marko\\b"
     ],
     "website": "https://markojs.com"
   },
@@ -69058,6 +69217,26 @@
     "icon": "Meta.svg",
     "saas": true,
     "website": "https://about.meta.com"
+  },
+  "Metabase": {
+    "cats": [
+      10
+    ],
+    "cookies": {
+      "metabase.DEVICE": ""
+    },
+    "cpe": "cpe:2.3:a:metabase:metabase:*:*:*:*:*:*:*:*",
+    "description": "Metabase is an open-source business intelligence tool for querying databases and building dashboards.",
+    "dom": [
+      "script#_metabaseBootstrap"
+    ],
+    "icon": "Metabase.svg",
+    "js": {
+      "MetabaseBootstrap": "",
+      "MetabaseBootstrap.version.tag": "^v([\\d.]+)$\\;version:\\1"
+    },
+    "oss": true,
+    "website": "https://www.metabase.com"
   },
   "MetaMap": {
     "cats": [
@@ -76612,7 +76791,8 @@
     "cpe": "cpe:2.3:a:odoo:odoo:*:*:*:*:*:*:*:*",
     "description": "Odoo is business management software which includes CRM, ecommerce, billing, accounting, manufacturing, warehouse, project management, and inventory management.",
     "dom": [
-      "link[href*='/web/css/web.assets_common/'], link[href*='/web/css/website.assets_frontend/']"
+      "link[href*='/web/css/web.assets_common/'], link[href*='/web/css/website.assets_frontend/']",
+      "link[href*='/web/assets/'][href*='/web.assets_frontend']"
     ],
     "html": [
       "<link[^>]* href=[^>]+/web/css/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25"
@@ -76620,8 +76800,7 @@
     "icon": "Odoo.svg",
     "implies": [
       "Python",
-      "PostgreSQL",
-      "Less"
+      "PostgreSQL"
     ],
     "js": {
       "odoo.csrf_token": "",
@@ -76632,9 +76811,25 @@
     },
     "oss": true,
     "scriptSrc": [
-      "/web/js/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25"
+      "/web/js/(?:web\\.assets_common/|website\\.assets_frontend/)\\;confidence:25",
+      "/web/(?:assets|content)/(?:[\\w-]+/){1,3}web\\.assets_frontend\\;confidence:25"
     ],
     "website": "https://odoo.com"
+  },
+  "Odoo eCommerce": {
+    "cats": [
+      6
+    ],
+    "description": "Odoo eCommerce is the online store module of the Odoo business management software.",
+    "dom": [
+      "a[href*='/shop/cart'] .my_cart_quantity"
+    ],
+    "icon": "Odoo.svg",
+    "implies": [
+      "Odoo"
+    ],
+    "oss": true,
+    "website": "https://www.odoo.com/app/ecommerce"
   },
   "Offerista": {
     "cats": [
@@ -78561,7 +78756,7 @@
       "poa"
     ],
     "scriptSrc": [
-      "\\.episerver.net/"
+      "\\.episerver\\.net/"
     ],
     "website": "https://www.optimizely.com/products/content/"
   },
@@ -81990,7 +82185,7 @@
       "pdfjsLib.version": "^(.+)$\\;version:\\1"
     },
     "url": [
-      "/web/viewer\\.html?file=[^&]\\.pdf"
+      "/web/viewer\\.html\\?file=[^&]*\\.pdf"
     ],
     "website": "https://mozilla.github.io/pdf.js/"
   },
@@ -87484,6 +87679,22 @@
     ],
     "website": "https://www.privasee.io"
   },
+  "PrivateBin": {
+    "cats": [
+      19
+    ],
+    "cpe": "cpe:2.3:a:privatebin:privatebin:*:*:*:*:*:*:*:*",
+    "description": "PrivateBin is a free, open-source pastebin in which the server has zero knowledge of the pasted data, which is encrypted and decrypted in the browser.",
+    "dom": [
+      "a[href*='github.com/PrivateBin/PrivateBin']"
+    ],
+    "icon": "PrivateBin.svg",
+    "oss": true,
+    "scriptSrc": [
+      "js/privatebin\\.js\\?([\\d.]+)\\;version:\\1"
+    ],
+    "website": "https://privatebin.info"
+  },
   "Prive": {
     "cats": [
       41
@@ -88716,8 +88927,10 @@
     ],
     "description": "PublishPress Blocks is a Gutenberg Blocks page builder plugin that adds extra functionality to the WordPress Block Editor.",
     "dom": {
-      "link[href*='/wp-content/plugins/advanced-gutenberg/assets/css/blocks.css?ver=([\\d\\.]+))?\\;version:\\1']": {
-        "exists": ""
+      "link[href*='/wp-content/plugins/advanced-gutenberg/']": {
+        "attributes": {
+          "href": "/wp-content/plugins/advanced-gutenberg/(?:.+\\?ver=([\\d.]+))?\\;version:\\1"
+        }
       }
     },
     "html": [
@@ -91806,7 +92019,7 @@
       }
     },
     "html": [
-      "<[^>]+data-react"
+      "<[^<>]+data-react"
     ],
     "icon": "React.svg",
     "js": {
@@ -98192,7 +98405,7 @@
     "description": "Schedule Engine is a customer support solution built for contractors.",
     "icon": "Schedule Engine.svg",
     "scriptSrc": [
-      "webchat.scheduleengine.net"
+      "webchat\\.scheduleengine\\.net"
     ],
     "website": "https://www.scheduleengine.com/"
   },
@@ -98358,7 +98571,7 @@
       "Process.UserData": ""
     },
     "scriptSrc": [
-      "cdn.cxc.scorpion.direct"
+      "cdn\\.cxc\\.scorpion\\.direct"
     ],
     "website": "https://www.scorpion.co/"
   },
@@ -98707,6 +98920,21 @@
       "cdn\\.searchtap\\.io"
     ],
     "website": "https://searchtap.io"
+  },
+  "SearXNG": {
+    "cats": [
+      29
+    ],
+    "description": "SearXNG is a free, open-source metasearch engine that aggregates results from other search services without tracking its users.",
+    "icon": "SearXNG.svg",
+    "meta": {
+      "generator": "^searxng/([\\d.]+)\\;version:\\1"
+    },
+    "oss": true,
+    "scriptSrc": [
+      "/static/themes/[\\w-]+/sxng-core\\.min\\.js"
+    ],
+    "website": "https://docs.searxng.org"
   },
   "Seated": {
     "cats": [
@@ -106192,7 +106420,7 @@
       "d1fc8wv8zag5ca\\.cloudfront\\.net/.+/sp\\.js",
       "cdn\\.jsdelivr\\.net/gh/snowplow/sp-js-assets@(?:.+)/sp\\.js",
       "cdnjs\\.cloudflare\\.com/ajax/libs/snowplow/(?:.+)/sp.*\\.js",
-      "unpkg.com/@snowplow/javascript-tracker@(?:.+)/dist/sp.*\\.js",
+      "unpkg\\.com/@snowplow/javascript-tracker@(?:.+)/dist/sp.*\\.js",
       "cdn\\.jsdelivr\\.net/npm/@snowplow/javascript-tracker@(?:.+)/dist/sp\\.js"
     ],
     "website": "https://snowplowanalytics.com"
@@ -111265,7 +111493,7 @@
     ],
     "scripts": [
       "\\.supabase\\.co/",
-      "cdn\\.jsdelivr.net/npm/@supabase",
+      "cdn\\.jsdelivr\\.net/npm/@supabase",
       "unpkg\\.com/@supabase"
     ],
     "website": "https://supabase.com"
@@ -116823,7 +117051,7 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "\\.tinybird.co/js/index\\.js"
+      "\\.tinybird\\.co/js/index\\.js"
     ],
     "website": "https://www.tinybird.co/"
   },
@@ -119994,7 +120222,7 @@
       "generator": "Typecho( [\\d.]+)?\\;version:\\1"
     },
     "url": [
-      "/admin/login\\.php?referer=http%3A%2F%2F"
+      "/admin/login\\.php\\?referer=https?%3A%2F%2F"
     ],
     "website": "https://typecho.org/"
   },
@@ -129808,18 +130036,13 @@
     "description": "WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. Features include a plugin architecture and a template system.",
     "dom": [
       "div[class*='wp-block-group'] > div[class*='wp-block-']",
-      "link[rel=stylesheet][href*='/wp-content/']",
-      "link[rel=stylesheet][href*='/wp-includes/']",
-      "link[href*='.wp.com']"
+      "link[rel~=stylesheet][href*='/wp-content/'] ~ link[rel~=stylesheet][href*='/wp-includes/']",
+      "link[rel~=stylesheet][href*='/wp-includes/'] ~ link[rel~=stylesheet][href*='/wp-content/']"
     ],
     "headers": {
       "X-Pingback": "/xmlrpc\\.php$",
       "link": "rel=\"https://api\\.w\\.org/\""
     },
-    "html": [
-      "<link rel=[\"']stylesheet[\"'] [^>]+/wp-(?:content|includes)/",
-      "<link[^>]+s\\d+\\.wp\\.com"
-    ],
     "icon": "WordPress.svg",
     "implies": [
       "PHP",
@@ -129843,9 +130066,8 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "/wp-(?:content|includes)/",
-      "wp-embed\\.min\\.js",
-      "wp-static\\.assets\\.sh/"
+      "^(?:[^?#]*/)?wp-embed\\.min\\.js(?:[?#]|$)",
+      "^(?:https?:)?//wp-static\\.assets\\.sh(?::[0-9]+)?/"
     ],
     "website": "https://wordpress.org"
   },
@@ -130871,6 +131093,20 @@
       "WordPress"
     ],
     "website": "https://wordpress.org/plugins/wps-visitor-counter/"
+  },
+  "Wrike": {
+    "cats": [
+      19
+    ],
+    "description": "Wrike is a cloud-based project management and collaboration platform.",
+    "dns": {
+      "TXT": [
+        "^wrike-verification=(?:[a-zA-Z0-9+/]{4})+(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$"
+      ]
+    },
+    "icon": "Wrike.png",
+    "saas": true,
+    "website": "https://www.wrike.com"
   },
   "WSHOP": {
     "cats": [
