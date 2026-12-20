@@ -35475,6 +35475,26 @@
     ],
     "website": "https://www.embluemail.com/en"
   },
+  "EmDash": {
+    "cats": [
+      1
+    ],
+    "description": "EmDash is an open-source CMS built on Astro that runs on Cloudflare Workers or Node.js.",
+    "dom": {
+      "img[src*='/_emdash/api/media/file/'], img[src*='%2F_emdash%2Fapi%2Fmedia%2Ffile%2F'], img[srcset*='/_emdash/api/media/file/'], img[srcset*='%2F_emdash%2Fapi%2Fmedia%2Ffile%2F'], link[href*='/_emdash/api/media/file/'], meta[content*='/_emdash/api/media/file/']": {
+        "exists": ""
+      }
+    },
+    "icon": "EmDash.svg",
+    "implies": [
+      "Astro"
+    ],
+    "meta": {
+      "generator": "^EmDash(?:\\s([\\d.]+))?$\\;version:\\1"
+    },
+    "oss": true,
+    "website": "https://emdashcms.com"
+  },
   "Emergent": {
     "cats": [
       1
@@ -51560,6 +51580,28 @@
     ],
     "website": "https://www.hostinger.com"
   },
+  "Hostinger AI Builder": {
+    "cats": [
+      51
+    ],
+    "description": "Hostinger AI Builder (formerly Hostinger Website Builder and Hostinger Horizons) is a website and web app builder with a drag-and-drop editor and an AI agent mode that generates sites from text prompts.",
+    "headers": {
+      "X-Powered-By": "^(?:Hostinger AI Builder|Hostinger Horizons|HostingerWebsiteBuilder)$"
+    },
+    "icon": "Hostinger.svg",
+    "meta": {
+      "generator": "^Hostinger (?:AI Builder|Horizons|Website Builder)$"
+    },
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "userapp\\.zyrosite\\.com/"
+    ],
+    "website": "https://www.hostinger.com/ai-builder"
+  },
   "Hostinger CDN": {
     "cats": [
       31
@@ -51572,47 +51614,6 @@
     "pricing": [
       "low",
       "recurring"
-    ],
-    "website": "https://www.hostinger.com"
-  },
-  "Hostinger Horizons": {
-    "cats": [
-      51
-    ],
-    "description": "Hostinger Horizons is a no-code web app builder designed to simplify web application creation without requiring programming knowledge.",
-    "headers": {
-      "X-Powered-By": "^Hostinger Horizons$"
-    },
-    "icon": "Hostinger.svg",
-    "meta": {
-      "generator": "^Hostinger Horizons$"
-    },
-    "pricing": [
-      "low",
-      "recurring"
-    ],
-    "saas": true,
-    "website": "https://www.hostinger.com/horizons"
-  },
-  "Hostinger Website Builder": {
-    "cats": [
-      51
-    ],
-    "description": "Hostinger Website Builder is a web-based platform that allows users to create and design websites without needing to write code or have extensive technical knowledge.",
-    "icon": "Hostinger.svg",
-    "implies": [
-      "Vue.js"
-    ],
-    "meta": {
-      "generator": "Hostinger Website Builder"
-    },
-    "pricing": [
-      "low",
-      "recurring"
-    ],
-    "saas": true,
-    "scriptSrc": [
-      "userapp\\.zyrosite\\.com/"
     ],
     "website": "https://www.hostinger.com"
   },
@@ -98579,6 +98580,9 @@
     "cats": [
       32,
       90,
+      29,
+      76,
+      52,
       5
     ],
     "description": "Scrapive is an on-site and WhatsApp marketing platform that provides sales and conversion optimization solutions for ecommerce websites.",
@@ -107083,6 +107087,39 @@
     ],
     "saas": true,
     "website": "https://www.solvemate.com"
+  },
+  "Solvexo": {
+    "cats": [
+      6
+    ],
+    "description": "Solvexo is an all-in-one commerce platform for online stores, point of sale, digital products and services.",
+    "headers": {
+      "x-solvexo-platform": "",
+      "x-solvexo-store": "",
+      "x-powered-by": "^Solvexo$"
+    },
+    "meta": {
+      "generator": "^Solvexo$",
+      "solvexo-shop-id": ""
+    },
+    "js": {
+      "Solvexo": "",
+      "Solvexo.platform": "^Solvexo$",
+      "Solvexo.shop": ""
+    },
+    "scriptSrc": [
+      "/_solvexo/storefront\\.js"
+    ],
+    "url": [
+      "^https?://[^/]+\\.solvexo\\.store(?:/|$)"
+    ],
+    "saas": true,
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "website": "https://www.solvexo.store",
+    "icon": "Solvexo.png"
   },
   "Solvvy": {
     "cats": [
@@ -120730,6 +120767,26 @@
     "saas": true,
     "website": "https://ulogin.ru"
   },
+  "Ultanimus": {
+    "cats": [
+      10
+    ],
+    "description": "Ultanimus is a cookieless web and product analytics platform.",
+    "icon": "Ultanimus.svg",
+    "js": {
+      "ultanimus.track": ""
+    },
+    "pricing": [
+      "low",
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "[/.]ultanimus\\.com/s\\.js"
+    ],
+    "website": "https://ultanimus.com"
+  },
   "Ultimate": {
     "cats": [
       52,
@@ -131107,6 +131164,21 @@
     "icon": "Wrike.png",
     "saas": true,
     "website": "https://www.wrike.com"
+  },
+  "WriteFreely": {
+    "cats": [
+      11
+    ],
+    "description": "WriteFreely is a free, open-source, minimalist blogging platform that federates over ActivityPub.",
+    "dom": [
+      "a[href='https://writefreely.org']"
+    ],
+    "icon": "WriteFreely.png",
+    "meta": {
+      "generator": "^WriteFreely$"
+    },
+    "oss": true,
+    "website": "https://writefreely.org"
   },
   "WSHOP": {
     "cats": [
